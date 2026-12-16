@@ -6,6 +6,11 @@ variable "source_image_name" {
   type = string
 }
 
+variable "image_name" {
+  type    = string
+  default = ""
+}
+
 variable "network" {
   type = string
 }
@@ -438,7 +443,7 @@ source "openstack" "kubernetes" {
   # Allow image creation to be skipped for build tests
   skip_create_image = var.skip_create_image
 
-  image_name = "${var.distro_name}-kube-${var.kubernetes_semver}-${local.build_timestamp}"
+  image_name = var.image_name != "" ? var.image_name : "${var.distro_name}-kube-${var.kubernetes_semver}-${local.build_timestamp}"
   image_visibility = "community"
   image_disk_format = var.disk_format
 

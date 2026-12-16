@@ -1,0 +1,6 @@
+---
+- name: Apply STFC VM baseline
+  hosts: all
+  become: true
+  roles:
+    - role: cloud-image-builders/os_builders/roles/vm_baseline
