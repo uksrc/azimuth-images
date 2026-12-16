@@ -6,6 +6,11 @@ variable "source_image_name" {
   type = string
 }
 
+variable "image_name" {
+  type    = string
+  default = ""
+}
+
 variable "network" {
   type = string
 }
@@ -37,6 +42,18 @@ variable "disk_format" {
 }
 
 variable "distro_name" {
+  type = string
+}
+
+variable "hw_architecture" {
+  type = string
+}
+
+variable "os_distro" {
+  type = string
+}
+
+variable "os_version" {
   type = string
 }
 
@@ -426,7 +443,7 @@ source "openstack" "kubernetes" {
   # Allow image creation to be skipped for build tests
   skip_create_image = var.skip_create_image
 
-  image_name = "${var.distro_name}-kube-${var.kubernetes_semver}-${local.build_timestamp}"
+  image_name = var.image_name != "" ? var.image_name : "${var.distro_name}-kube-${var.kubernetes_semver}-${local.build_timestamp}"
   image_visibility = "community"
   image_disk_format = var.disk_format
 
@@ -623,6 +640,9 @@ build {
   post-processor "manifest" {
     custom_data = {
       kubernetes_version = var.kubernetes_semver
+      hw_architecture    = var.hw_architecture
+      os_distro          = var.os_distro
+      os_version         = var.os_version
     }
   }
 }

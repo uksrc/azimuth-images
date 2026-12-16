@@ -1,0 +1,8 @@
+---
+- name: Apply STFC VM baseline
+  hosts: all
+  become: true
+  tasks:
+    - name: Apply STFC VM baseline
+      ansible.builtin.include_role:
+        name: "{{ playbook_dir }}/../vendor/cloud-image-builders/os_builders/roles/vm_baseline"

@@ -8,15 +8,18 @@ REPO_ROOT="$(
 )/.."
 
 # Add the packer repo
-curl -fsSL https://apt.releases.hashicorp.com/gpg | sudo apt-key add -
-sudo apt-add-repository "deb [arch=amd64] https://apt.releases.hashicorp.com $(lsb_release -cs) main"
+wget -O- https://apt.releases.hashicorp.com/gpg | sudo gpg --dearmor -o /usr/share/keyrings/hashicorp-archive-keyring.gpg
+echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/hashicorp-archive-keyring.gpg] https://apt.releases.hashicorp.com \
+      $(grep -oP '(?<=UBUNTU_CODENAME=).*' /etc/os-release || lsb_release -cs) main" | sudo tee /etc/apt/sources.list.d/hashicorp.list
 
 # Install system packages
 sudo apt-get update -y
-sudo apt-get install -y jq packer python3-pip qemu-utils s3cmd
+sudo apt-get install -y jq packer qemu-utils s3cmd
 
 # Install the Python requirements
-pip install -r "$REPO_ROOT/requirements.txt"
+uv sync --locked --project "$REPO_ROOT"
+echo "$REPO_ROOT/.venv/bin" >>"${GITHUB_PATH:-/dev/null}"
+export PATH="$REPO_ROOT/.venv/bin:$PATH"
 
 # Install the Galaxy requirements
 ansible-galaxy install -f -r "$REPO_ROOT/requirements.yml"
