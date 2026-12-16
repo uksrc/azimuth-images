@@ -22,8 +22,3 @@ roles:
   - src: https://github.com/stackhpc/ansible-role-os-manila-mount.git
     name: stackhpc.os-manila-mount
     version: v27.0.0
-  - src: https://github.com/stfc/cloud-image-builders.git
-    scm: git
-    name: cloud-image-builders
-    # main tip 20261113
-    version: 612593807bd49979367c2186e253dbe69747fe9b
